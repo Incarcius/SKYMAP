@@ -1,5 +1,7 @@
 # SVAMITVA AI Feature Extraction — Testing Manual
 
+This document describes the original research workspace. For the public checkout, see the [dashboard setup](../dashboard/README.md) and [ML input requirements](../ml/README.md).
+
 **Problem Statement:** DJS_26_SW_08 — AI/ML feature extraction from drone orthophotos (buildings, roads, waterbodies, roof material classification)
 
 This package contains a fully working prototype: a trained segmentation model, the complete extraction pipeline (buildings → roads → waterbodies → roof classification → solar/tax scoring → change detection), an interactive dashboard, and all source code to reproduce or extend it.

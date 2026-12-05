@@ -1,17 +1,19 @@
-# SVAMITVA AI Feature Extraction — Prototype
+# SKYMAP feature extraction
 
-**Start here:** open `MANUAL.md` for full instructions.
+The Python prototype extracts features from aerial survey imagery. The [technical overview](../docs/PROJECT_OVERVIEW.md) records the building-segmentation experiments, derived attributes and evaluation results. The [dashboard gallery](../dashboard/public/ml_assets/demo_gallery/) contains prepared outputs you can inspect from this checkout.
 
-**Fastest demo (no install needed):** open `outputs/dashboard/dashboard_best.html` in your browser.
+## Reproducing the pipeline
 
-**Best model results (3-model ensemble, held-out region, no data leakage):**
-**IoU 0.401** · via Attention-ResUNet+ASPP → TTA → threshold tuning → 3-model ensembling.
-Full ablation: 0.361 (base architecture) → 0.373 (+TTA/threshold) → **0.401 (+ensemble)**.
+The [pipeline entry point](src/run_full_pipeline.py) checks for these inputs relative to this directory:
 
-**Validated with 4-fold spatial cross-validation** (mean IoU 0.296 ± 0.066 across all 4 tile edges) to confirm the result generalizes rather than being a lucky split.
+- `data/RGB.png` and `data/GT.png` for the source tile and its ground-truth building mask
+- `outputs/model_v2_ckpt.pt`, `outputs/ensemble_member_1.pt` and `outputs/ensemble_member_2.pt` for the trained ensemble
 
-**Full pipeline coverage:** buildings + roads + waterbodies + roof material classification + solar potential + property tax estimation + uncertainty-based review queue (98% auto-accept) + change detection + regularized (rectilinear) building polygons.
+These files were used in the research workspace and are absent from this checkout. With authorized copies in place, run the following from the repository root in a Python virtual environment:
 
-**Throughput:** 13,328 ha/hour on a single CPU core at real SVAMITVA resolution — a ~100ha village processes in under 30 seconds.
+~~~sh
+python -m pip install -r ml/requirements.txt
+python ml/src/run_full_pipeline.py
+~~~
 
-See `MANUAL.md` → Section 10 for a 2-minute live-demo script.
+The [original manual](../docs/MANUAL.md) describes the research workspace and generated artifacts. For the included React application, use the [dashboard instructions](../dashboard/README.md).

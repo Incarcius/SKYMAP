@@ -1,60 +1,29 @@
-# SKYMAP — AI Drone Feature Extraction & GCS Dashboard
+# SKYMAP — Drone survey feature extraction
 
-**SKYMAP** is an end-to-end AI/ML drone feature extraction solution and UAV Ground Control Station (GCS) dashboard. It processes high-resolution drone orthophotos to extract building footprints (with roof-material classification), road networks, and waterbodies, while generating property tax estimates, solar potential ratings, and change detection overlays.
+SKYMAP helps a survey analyst inspect features extracted from drone orthophotos. The dashboard displays building footprints, road overlays and water layers where survey evidence is available. The ML prototype also explores roof classification, solar potential and property-tax estimates.
 
----
+[Open the dashboard](https://skymap-ivory.vercel.app) · [Inspect the annotated sample gallery](dashboard/public/ml_assets/demo_gallery/) · [Read the model evaluation](docs/PROJECT_OVERVIEW.md)
 
-## 📁 Repository Structure
+## Run the dashboard
 
-```
-sih26/
-├── README.md                      <- Root repository documentation
-├── MANUAL.md                      <- Detailed execution & testing manual
-├── PROJECT_OVERVIEW.md            <- ML architecture, methodologies, and metrics report
-├── dashboard_best.html            <- Standalone self-contained HTML dashboard viewer
-├── ml-prototype/                  <- PyTorch ML model, feature vectorization & pipeline scripts
-│   ├── code/                      <- Python training, inference & pipeline scripts
-│   ├── data/                      <- RGB orthophoto source tile and ground-truth mask
-│   └── outputs/                   <- Generated JSONs, GeoJSONs, models, & demo galleries
-└── gcs-dashboard/                 <- React + Vite Ground Control Station web application
-    ├── src/                       <- React components (FlightMap, TelemetryHUD, Sidebars, Modals)
-    ├── public/                    <- Static assets and ML demonstration gallery
-    └── gen_b64.py                 <- Utility script to embed background orthophoto
-```
+From the repository root, use Node.js 22.12 or newer and npm:
 
----
-
-## 🚀 Quick Start
-
-### 1. React Ground Control Station (GCS Dashboard)
-```bash
-cd gcs-dashboard
-npm install
+~~~sh
+cd dashboard
+npm ci
 npm run dev
-```
-Open [http://localhost:5173](http://localhost:5173) to launch the interactive SKYMAP GCS Dashboard.
+~~~
 
-### 2. ML Pipeline & Model Training
-```bash
-cd ml-prototype
-python3 -m venv venv
-source venv/bin/activate    # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
+Open the local address printed by Vite. The dashboard includes survey samples and prepared overlays. You can explore these without training a model.
 
-# Run full feature extraction pipeline:
-python3 code/run_full_pipeline.py
-```
+## Model results and limits
 
-### 3. Standalone Dashboard Preview
-Open `dashboard_best.html` directly in any web browser without needing a web server or dependencies.
+For building segmentation, the project reports an intersection over union (IoU) of 0.401 for the three-model ensemble on one held-out region. Four-fold spatial validation produced a mean IoU of 0.296 across tile edges. Performance varied by region, which matters when interpreting a footprint on a new survey. The four prototype survey crops have no reliable visible water evidence, so their water layers are disabled. [Survey notes](dashboard/public/survey/README.txt)
 
----
+## Repository guide
 
-## 📊 Feature Coverage & ML Highlights
-
-- **Building Footprints**: Attention-ResUNet + ASPP model with 3-model ensembling and Test-Time Augmentation (IoU 0.401).
-- **Polygon Regularization**: Snap-to-rectilinear cleanup and edge straightening for CAD/GIS export.
-- **Roof Classification**: KMeans unsupervised cluster-based classification (RCC / Tiled / Tin / Other).
-- **Road & Water Extraction**: Morphological multi-angle linear filter and HSV-texture thresholding.
-- **Derived Analytics**: Automated property tax estimation, solar capacity (kWp), and uncertainty review flagging.
-- **ML Gallery & Stress Testing**: Built-in visual gallery and domain-shift stress testing viewer in the dashboard.
+| Directory | Contents |
+| --- | --- |
+| [dashboard/](dashboard/) | React and Leaflet survey interface, demo imagery and build instructions. |
+| [ml/](ml/) | Python training, inference and evaluation scripts. The ML guide lists the imagery and checkpoints required to reproduce the pipeline. |
+| [docs/](docs/) | Technical overview and the original research workspace manual. |

@@ -1,4 +1,6 @@
 # Project Overview: AI-Based Feature Extraction from Drone Orthophotos
+
+This document describes the original research workspace. For the public checkout, see the [dashboard setup](../dashboard/README.md) and [ML input requirements](../ml/README.md).
 ### SIH 2026 — DJS_26_SW_08 | SVAMITVA Scheme Application
 
 This document summarizes everything built for this problem statement: the technology used, the development journey, every technique implemented, and the final results with honest metrics.

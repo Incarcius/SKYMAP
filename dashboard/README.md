@@ -1,16 +1,21 @@
-# React + Vite
+# SKYMAP dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React and Leaflet interface displays survey imagery and prepared feature overlays. The [demo gallery](public/ml_assets/demo_gallery/) contains annotated imagery and heatmaps for examining the model output.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run these commands from this directory using Node.js 22.12 or newer:
 
-## React Compiler
+~~~sh
+npm ci
+npm run dev
+~~~
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use the local URL printed by Vite. To check the production bundle, run `npm run build` followed by `npm run preview`.
 
-## Expanding the Oxlint configuration
+## Source and data
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- [src/App.jsx](src/App.jsx) is the application entry component.
+- [src/components/](src/components/) contains the interface components.
+- [public/survey/README.txt](public/survey/README.txt) documents the prototype crops and feature availability.
+- [ML source and prerequisites](../ml/README.md) describes the separate model pipeline.
